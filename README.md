@@ -4,8 +4,6 @@ A small demo of part-number search in plain PHP 8 and mysqli, backed by MariaDB.
 
 Buyers often drop the punctuation from a part number. They type `C950016XE` or `C9500 16X E` when the catalog stores `C9500-16X-E`. A naive `WHERE part_number LIKE '%C950016XE%'` finds nothing, and the storefront tells someone a part is unavailable when it is sitting in stock. This demo puts that naive search next to a normalized search so you can see the difference.
 
-I led a 7-person search team at Ford.
-
 ## What it shows
 
 - **Naive search**: the query as typed, matched with `LIKE '%...%'` on the stored part number.
