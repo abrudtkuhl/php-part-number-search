@@ -38,7 +38,7 @@ Then open http://localhost:8080.
 
 MariaDB loads `db/schema.sql` and `db/seed.sql` the first time the database volume is created. To reload the sample data from scratch, run `docker compose down -v` and start again.
 
-Without Docker, point a PHP 8.1+ install with mysqli at any MariaDB or MySQL database:
+Without Docker, point a PHP 8.2+ install with mysqli at any MariaDB or MySQL database:
 
 ```bash
 mariadb -u root -e "CREATE DATABASE parts_search; CREATE USER 'parts'@'localhost' IDENTIFIED BY 'parts'; GRANT ALL ON parts_search.* TO 'parts'@'localhost';"
@@ -59,7 +59,7 @@ composer install
 vendor/bin/phpunit
 ```
 
-GitHub Actions runs the same suite against a MariaDB service on PHP 8.1, 8.3, and 8.4.
+GitHub Actions runs the same suite against a MariaDB service on PHP 8.2, 8.3, and 8.4.
 
 ## Sample data
 
