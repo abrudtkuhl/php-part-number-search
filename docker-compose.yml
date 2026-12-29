@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: parts_search
+      MARIADB_USER: parts
+      MARIADB_PASSWORD: parts
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: parts_search
+      DB_USER: parts
+      DB_PASS: parts
+    depends_on:
+      db:
+        condition: service_healthy
